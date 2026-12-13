@@ -11,10 +11,14 @@
     "node": ">=22.16"
   },
   "scripts": {
-    "start": "electron .",
+    "start": "node demo/server.cjs",
     "test": "node --test security.test.cjs",
     "pack": "electron-builder --dir --publish never",
-    "dist": "electron-builder --publish never"
+    "dist": "electron-builder --publish never",
+    "start:desktop": "electron .",
+    "start:live": "electron . --live-instagram",
+    "demo": "node demo/server.cjs",
+    "test:demo": "node --test demo/server.test.cjs"
   },
   "devDependencies": {
     "electron": "^45.7.0",
@@ -27,7 +31,10 @@
       "main/secure-main.cjs",
       "main/navigation-policy.cjs",
       "browser/img/icon.png",
-      "package.json"
+      "package.json",
+      "demo/index.html",
+      "demo/style.css",
+      "demo/app.js"
     ],
     "mac": {
       "target": [
