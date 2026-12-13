@@ -1,80 +1,58 @@
 {
-  "name": "IGdm",
-  "version": "2.6.5",
-  "description": "Desktop application for Instagram DMs",
-  "main": "main/main.js",
-  "scripts": {
-    "start": "gulp build && electron .",
-    "pack": "gulp build && build --dir",
-    "dist": "gulp build && build -mwl --x64"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ifedapoolarewaju/igdm.git"
-  },
-  "keywords": [
-    "Instagram",
-    "messaging",
-    "Chat",
-    "DM",
-    "Social Media"
-  ],
-  "author": "ifedapo olarewaju",
+  "name": "igdm-modern",
+  "version": "4.0.0",
+  "description": "A sandboxed desktop window for Instagram's official messaging site",
+  "main": "main/secure-main.cjs",
+  "private": true,
   "license": "MIT",
-  "dependencies": {
-    "bluebird": "3.5.2",
-    "bootstrap": "4.1.3",
-    "electron-log": "2.2.17",
-    "electron-updater": "^4.0.0",
-    "fb": "^2.0.0",
-    "instagram-private-api": "github:ifedapoolarewaju/instagram-private-api#735afb870c5230430caec7286d04afae4af8820f",
-    "node-notifier": "^5.1.2",
-    "nojs": "^0.1.1"
+  "author": "IGdm contributors",
+  "repository": "github:XxCryptoNightxX/igdm",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test security.test.cjs",
+    "pack": "electron-builder --dir --publish never",
+    "dist": "electron-builder --publish never"
   },
   "devDependencies": {
-    "electron": "2.0.12",
-    "electron-builder": "^20.40.2",
-    "electron-builder-lib": "20.23.1",
-    "electron-builder-squirrel-windows": "20.29.0",
-    "gulp": "^4.0.0",
-    "gulp-htmlmin": "^4.0.0",
-    "gulp-pug": "^3.3.0",
-    "jstransformer-markdown-it": "^2.0.0"
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
   },
   "build": {
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "ifedapoolarewaju",
-        "repo": "igdm"
-      }
+    "appId": "com.cryptonight.igdm",
+    "productName": "IGdm",
+    "files": [
+      "main/secure-main.cjs",
+      "main/navigation-policy.cjs",
+      "browser/img/icon.png",
+      "package.json"
     ],
-    "appId": "com.ifedapoolarewaju.desktop.igdm",
-    "copyright": "ifedapo Olarewaju 2018",
     "mac": {
       "target": [
         "dmg",
         "zip"
       ],
-      "publish": "github",
       "category": "public.app-category.social-networking"
     },
     "win": {
       "target": [
         "nsis",
         "portable"
-      ],
-      "publish": "github",
-      "publisherName": "ifedapoolarewaju"
+      ]
     },
     "linux": {
       "target": [
         "AppImage",
-        "zip",
         "deb"
       ],
-      "publish": "github",
-      "maintainer": "Ifedapo Olarewaju <ifedapoolarewaju@gmail.com>"
+      "category": "Network"
     }
+  },
+  "overrides": {
+    "tar": "^8.0.2",
+    "minimatch": "^11.0.13",
+    "glob": "^14.0.9"
   }
 }

@@ -1,4 +1,14 @@
 # IG:dm Messenger
+## Modern desktop version
+
+Use Node.js 22.16 or newer. Run `npm ci`, `npm test`, then `npm start`.
+`npm run pack` produces an unpacked desktop application; `npm run dist` creates installers for your current platform.
+
+This version opens Instagram's official messaging website in a sandboxed Electron window. Instagram handles sign-in; no private API or third-party password storage is used. The **Instagram** menu includes an inbox shortcut, a browser fallback, and a confirmed session reset. Use the browser fallback if Instagram rejects embedded sign-in or you need calls, notifications, or external links. Live sign-in and messaging require your own Instagram account.
+
+The files below describe the original application. Its private API, unfollower feature, build scripts, and automatic updater are retained only as historical source and are excluded from the modern desktop package. Download and update this fork's builds manually; the app does not install upstream binaries automatically.
+
+## Original project
 Multi-platform Desktop application for INSTAGRAM DMs, built with electron
 ![Build Status!](https://travis-ci.org/ifedapoolarewaju/igdm.svg?branch=master)
 
