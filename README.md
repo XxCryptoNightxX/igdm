@@ -3,7 +3,7 @@
 
 Run `node demo/server.cjs` or `npm start`, then open the printed local URL. This browser demo needs no package installation, Instagram account, API key or network service. Search the sample conversations and send messages locally; they persist in this browser and are never sent to Instagram. Reset sample data from the sidebar.
 
-Run `npm run test:demo` to check the local server. Use `PORT=0` to choose an available port (PowerShell: `$env:PORT=0`). The server binds only to `127.0.0.1`.
+Run `npm test` to check navigation security and the local server. `npm run build` copies the three static demo assets into `demo-dist/`, with no package installation. Use `PORT=0` to choose an available port (PowerShell: `$env:PORT=0`). The server binds only to `127.0.0.1`.
 
 The portfolio publishes these same three static assets without a backend. For desktop packaging, install dependencies with `npm ci`; `npm run start:desktop` opens the local demo in Electron. Live Instagram is optional and explicitly selected with `npm run start:live`.
 

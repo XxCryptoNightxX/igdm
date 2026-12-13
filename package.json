@@ -12,13 +12,14 @@
   },
   "scripts": {
     "start": "node demo/server.cjs",
-    "test": "node --test security.test.cjs",
+    "test": "node --test security.test.cjs demo/server.test.cjs",
     "pack": "electron-builder --dir --publish never",
     "dist": "electron-builder --publish never",
     "start:desktop": "electron .",
     "start:live": "electron . --live-instagram",
     "demo": "node demo/server.cjs",
-    "test:demo": "node --test demo/server.test.cjs"
+    "test:demo": "node --test demo/server.test.cjs",
+    "build": "node demo/build.cjs"
   },
   "devDependencies": {
     "electron": "^45.7.0",
