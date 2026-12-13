@@ -20,3 +20,4 @@ jobs:
         with:
           node-version: '26'
       - run: node --test demo/server.test.cjs
+      - run: node demo/build.cjs
