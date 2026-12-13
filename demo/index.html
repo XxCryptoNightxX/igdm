@@ -1,27 +1,42 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>IGdm · Local demo</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>IGdm · Your little corner</title>
+<link rel="stylesheet" href="style.css?v=20261213-2">
+<script src="app.js?v=20261213-2" defer></script>
 </head>
 <body>
-  <div class="app">
-    <aside>
-      <header><h1>IGdm<span>local demo</span></h1><p>Your conversations, simply.</p></header>
-      <label class="search">Search conversations<input id="search" type="search" placeholder="Find a conversation"></label>
-      <nav id="threads" aria-label="Conversations"></nav>
-      <footer><p>Sample conversations. Messages stay in this browser and are never sent to Instagram. <a href="../">All demos</a></p><button id="reset" type="button">Reset sample data</button></footer>
-    </aside>
-    <main>
-      <div class="conversation-heading"><div><h2 id="name"></h2><p>Simulated conversation · no account needed</p></div><span class="badge">Offline ready</span></div>
-      <div id="messages" role="log" aria-label="Messages" aria-live="polite"></div>
-      <form id="compose"><label for="message">Your message</label><div class="composer"><textarea id="message" rows="2" maxlength="2000" placeholder="Write a demo message…" required></textarea><button type="submit">Send demo</button></div></form>
-      <p id="status" role="status"></p>
-    </main>
-  </div>
+<div class="app">
+<aside>
+<header><a class="brand" href="../" aria-label="All demos">igdm<span>✳</span></a><span class="demo-tag">LOCAL DEMO</span><p>A little closer, one message at a time.</p></header>
+<label class="search">Find a conversation<input id="search" type="search" placeholder="Search people…"></label>
+<div class="section-label">YOUR PEOPLE <span>03</span></div>
+<nav id="threads" aria-label="Conversations"></nav>
+<footer><p class="privacy"><span class="dot"></span> Just you and this browser</p><p>Sample people. Simulated replies. Nothing is sent to Instagram.</p><a href="../">← All demos</a></footer>
+</aside>
+<main>
+<div class="conversation-heading"><div class="person"><span id="heading-avatar" class="avatar" aria-hidden="true"></span><div><h1 id="name"></h1><p><span class="dot"></span> Demo conversation</p></div></div><button id="tools" type="button" aria-expanded="false" aria-controls="conversation-tools">Chat tools</button></div>
+<div id="conversation-tools" hidden>
+<label>Search this chat<input id="message-search" type="search" placeholder="Find a message…"></label>
+<label>Conversation label<select id="label"><option value="Friends">Friends</option><option value="Work">Work</option><option value="Ideas">Ideas</option></select></label>
+<label class="toggle"><input id="auto-reply" type="checkbox" checked> Simulated replies</label>
+<div class="data-tools"><button id="export" type="button">Export chats</button><label class="file-button">Import chats<input id="import" type="file" accept="application/json,.json"></label><button id="reset" type="button">Reset sample data</button></div>
+<p class="tool-note">Local demo · no Instagram connection. Image attachments and backups stay on your device.</p>
+</div>
+<div class="chat-intro"><span>YOUR LITTLE CORNER</span><p>Good conversations start with a hello.</p></div>
+<div id="messages" role="log" aria-label="Messages" aria-live="polite" aria-relevant="additions"></div>
+<p id="typing" role="status"></p>
+<form id="compose">
+<div class="quick-replies" aria-label="Quick replies"><button type="button" data-reply="Hey! How’s your day going?">Say hello 👋</button><button type="button" data-reply="That sounds like a plan!">Sounds good ✨</button><button type="button" data-reply="Thanks — I appreciate it!">Say thanks 💜</button></div>
+<label class="sr-only" for="message">Your message</label>
+<div class="composer"><label class="attach" title="Attach an image">＋<span class="sr-only">Attach an image</span><input id="attachment" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><textarea id="message" rows="1" maxlength="2000" placeholder="Write a little something…"></textarea><button class="send" type="submit" aria-label="Send demo">Send <span aria-hidden="true">↗</span></button></div>
+<div id="attachment-preview" hidden><span id="attachment-name"></span><button id="remove-attachment" type="button">Remove image</button></div>
+</form>
+<p id="status" role="status">Messages stay on this device. Make yourself at home.</p>
+</main>
+</div>
 </body>
 </html>
