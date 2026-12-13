@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>IGdm · Your little corner</title>
-<link rel="stylesheet" href="style.css?v=20261213-2">
-<script src="app.js?v=20261213-2" defer></script>
+<link rel="stylesheet" href="style.css?v=20261213-3">
+<script src="app.js?v=20261213-3" defer></script>
 </head>
 <body>
 <div class="app">
@@ -23,6 +23,9 @@
 <label>Search this chat<input id="message-search" type="search" placeholder="Find a message…"></label>
 <label>Conversation label<select id="label"><option value="Friends">Friends</option><option value="Work">Work</option><option value="Ideas">Ideas</option></select></label>
 <label class="toggle"><input id="auto-reply" type="checkbox" checked> Simulated replies</label>
+<section class="tool-section" aria-label="Local activity"><h2>A little activity</h2><div id="activity" class="activity"></div></section>
+<section class="tool-section" aria-label="Planner"><h2>For a little later</h2><p class="tool-note">Schedules and reminders work while this demo is open. Anything overdue catches up when you reopen it. Nothing goes to Instagram.</p><div class="planner-fields"><label>Plan type<select id="plan-type"><option value="message">Scheduled demo message</option><option value="reminder">Follow-up reminder</option></select></label><label>When<select id="plan-delay"><option value="10">In 10 seconds · try it</option><option value="300">In 5 minutes</option><option value="3600">In 1 hour</option><option value="86400">Tomorrow</option><option value="custom">Choose a date &amp; time</option></select></label><label id="custom-time-label" hidden>Date &amp; time<input id="plan-time" type="datetime-local"></label><label class="plan-copy">Message or reminder<textarea id="plan-text" rows="2" maxlength="2000" placeholder="A thought for later…"></textarea></label><button id="add-plan" type="button">Add to planner</button></div><div id="plans" aria-label="Planned activity"></div></section>
+<section class="tool-section" aria-label="Saved replies"><h2>Your words, on hand</h2><div id="saved-replies"></div><div class="reply-fields"><label>Reply name<input id="reply-title" maxlength="30" placeholder="A friendly hello"></label><label>Reply text<input id="reply-text" maxlength="500" placeholder="Hey! Lovely to hear from you."></label><button id="save-reply" type="button">Save quick reply</button></div></section>
 <div class="data-tools"><button id="export" type="button">Export chats</button><label class="file-button">Import chats<input id="import" type="file" accept="application/json,.json"></label><button id="reset" type="button">Reset sample data</button></div>
 <p class="tool-note">Local demo · no Instagram connection. Image attachments and backups stay on your device.</p>
 </div>
@@ -30,7 +33,7 @@
 <div id="messages" role="log" aria-label="Messages" aria-live="polite" aria-relevant="additions"></div>
 <p id="typing" role="status"></p>
 <form id="compose">
-<div class="quick-replies" aria-label="Quick replies"><button type="button" data-reply="Hey! How’s your day going?">Say hello 👋</button><button type="button" data-reply="That sounds like a plan!">Sounds good ✨</button><button type="button" data-reply="Thanks — I appreciate it!">Say thanks 💜</button></div>
+<div id="quick-replies" class="quick-replies" aria-label="Quick replies"></div>
 <label class="sr-only" for="message">Your message</label>
 <div class="composer"><label class="attach" title="Attach an image">＋<span class="sr-only">Attach an image</span><input id="attachment" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><textarea id="message" rows="1" maxlength="2000" placeholder="Write a little something…"></textarea><button class="send" type="submit" aria-label="Send demo">Send <span aria-hidden="true">↗</span></button></div>
 <div id="attachment-preview" hidden><span id="attachment-name"></span><button id="remove-attachment" type="button">Remove image</button></div>
