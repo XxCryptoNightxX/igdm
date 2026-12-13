@@ -3,6 +3,10 @@
 
 Run `node demo/server.cjs` or `npm start`, then open the printed local URL. This browser demo needs no package installation, Instagram account, API key or network service. Search the sample conversations and send messages locally; they persist in this browser and are never sent to Instagram. Reset sample data from the sidebar.
 
+The refreshed demo includes timestamps, unread counts, simulated incoming replies, quick replies, image attachments, per-conversation drafts, message search, and conversation labels. Open **Chat tools** to search messages, change a label, turn simulated replies on or off, export/import a JSON backup, or reset sample data. All data stays on this device. Export before clearing browser data or switching devices; there is no account or cloud sync.
+
+Attach a PNG, JPEG, WebP or GIF under 700 KB. Backups are limited to 3 MB and 200 messages per conversation; imports validate the format before asking to replace existing chats. Existing text-only demo messages migrate automatically, with unknown dates shown as earlier messages. Mobile controls use at least 16px text and preserve manual zoom; phone keyboard behavior should also be checked on a physical device.
+
 Run `npm test` to check navigation security and the local server. `npm run build` copies the three static demo assets into `demo-dist/`, with no package installation. Use `PORT=0` to choose an available port (PowerShell: `$env:PORT=0`). The server binds only to `127.0.0.1`.
 
 The portfolio publishes these same three static assets without a backend. For desktop packaging, install dependencies with `npm ci`; `npm run start:desktop` opens the local demo in Electron. Live Instagram is optional and explicitly selected with `npm run start:live`.
