@@ -1,10 +1,38 @@
 'use strict';
 const { app, BrowserWindow, Menu, dialog, session, shell } = require('electron');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const { INBOX_URL, isInstagramURL } = require('./navigation-policy.cjs');
 let mainWindow;
 
 function createWindow() {
+  if (process.argv.includes('--live-instagram')) return createLiveWindow();
+  const demoSession = session.fromPartition('persist:igdm-local-demo');
+  demoSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
+  demoSession.setPermissionCheckHandler(() => false);
+  demoSession.webRequest.onBeforeRequest({ urls: ['*://*/*'] }, (_details, callback) => callback({ cancel: true }));
+  mainWindow = new BrowserWindow({
+    title: 'IGdm — local demo', width: 1100, height: 780, minWidth: 480, minHeight: 520,
+    icon: path.join(__dirname, '../browser/img/icon.png'),
+    webPreferences: { session: demoSession, nodeIntegration: false, contextIsolation: true, sandbox: true, webSecurity: true, webviewTag: false, navigateOnDragDrop: false }
+  });
+  const demoPath = path.join(__dirname, '../demo/index.html');
+  const demoURL = pathToFileURL(demoPath).href;
+  mainWindow.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  for (const eventName of ['will-navigate', 'will-redirect']) {
+    mainWindow.webContents.on(eventName, (event, destination) => { if (destination !== demoURL) event.preventDefault(); });
+  }
+  mainWindow.webContents.on('will-attach-webview', event => event.preventDefault());
+  mainWindow.on('closed', () => { mainWindow = null; });
+  Menu.setApplicationMenu(Menu.buildFromTemplate([
+    ...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []),
+    { label: 'Demo', submenu: [{ role: 'reload' }, { role: process.platform === 'darwin' ? 'close' : 'quit' }] },
+    { role: 'editMenu' }, { role: 'viewMenu' }, { role: 'windowMenu' }
+  ]));
+  mainWindow.loadFile(demoPath).catch(error => dialog.showErrorBox('Demo could not load', error.message));
+}
+
+function createLiveWindow() {
   const instagramSession = session.fromPartition('persist:igdm-official');
   instagramSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
   instagramSession.setPermissionCheckHandler(() => false);
