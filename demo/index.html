@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>IGdm · Local demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <header><h1>IGdm<span>local demo</span></h1><p>Your conversations, simply.</p></header>
+      <label class="search">Search conversations<input id="search" type="search" placeholder="Find a conversation"></label>
+      <nav id="threads" aria-label="Conversations"></nav>
+      <footer><p>Sample conversations. Messages stay in this browser and are never sent to Instagram. <a href="../">All demos</a></p><button id="reset" type="button">Reset sample data</button></footer>
+    </aside>
+    <main>
+      <div class="conversation-heading"><div><h2 id="name"></h2><p>Simulated conversation · no account needed</p></div><span class="badge">Offline ready</span></div>
+      <div id="messages" role="log" aria-label="Messages" aria-live="polite"></div>
+      <form id="compose"><label for="message">Your message</label><div class="composer"><textarea id="message" rows="2" maxlength="2000" placeholder="Write a demo message…" required></textarea><button type="submit">Send demo</button></div></form>
+      <p id="status" role="status"></p>
+    </main>
+  </div>
+</body>
+</html>
