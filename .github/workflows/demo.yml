@@ -1,0 +1,22 @@
+name: Local demo
+on:
+  push:
+    branches: [master, security/modernize-2026-12-13]
+    paths: ['demo/**', 'package.json', 'main/secure-main.cjs', '.github/workflows/demo.yml']
+  pull_request:
+    paths: ['demo/**', 'package.json', 'main/secure-main.cjs', '.github/workflows/demo.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '26'
+      - run: node --test demo/server.test.cjs
