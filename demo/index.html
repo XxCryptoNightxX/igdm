@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5fa">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>IGdm · Messages, made simple</title>
+<link rel="stylesheet" href="style.css?v=20261214-1">
+<script src="app.js?v=20261214-1" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#chat">Skip to conversation</a>
+<div class="app inbox-open">
+<aside aria-label="Inbox">
+<header><div class="brand-row"><a class="brand" href="../" aria-label="All demos"><span class="brand-symbol" aria-hidden="true">i</span>igdm<span class="brand-period">.</span></a><button type="button" class="theme-switch" aria-label="Appearance: system. Switch to light." title="Change appearance">◐</button></div><div class="inbox-title"><h2>Messages</h2><span class="demo-tag">DEMO</span></div><p>Your people. Your space.</p></header>
+<label class="search"><span class="sr-only">Find a conversation</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search conversations"></label>
+<div class="inbox-filters" aria-label="Filter conversations"><button id="filter-all" type="button" aria-pressed="true">All chats <span>3</span></button><button id="filter-unread" type="button" aria-pressed="false">Unread <span id="unread-count">0</span></button></div>
+<div class="section-label">CONVERSATIONS <span id="thread-count">03</span></div>
+<nav id="threads" aria-label="Conversations"></nav>
+<footer><div class="local-card"><span class="local-icon" aria-hidden="true">⌁</span><div><strong>Made for exploring</strong><p>Sample chats, saved on this device.<br>No Instagram connection.</p></div></div><a href="../">← Back to all demos <span aria-hidden="true">↗</span></a></footer>
+</aside>
+<main id="chat" tabindex="-1">
+<div class="conversation-heading"><button id="back-inbox" class="back-button" type="button" aria-label="Back to inbox">←</button><div class="person"><span id="heading-avatar" class="avatar" aria-hidden="true"></span><div><h1 id="name" tabindex="-1"></h1><p><span class="dot"></span> Local conversation</p></div></div><div class="heading-actions"><button type="button" class="theme-switch" aria-label="Appearance: system. Switch to light." title="Change appearance">◐</button><button id="tools" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="conversation-tools">Chat tools</button></div></div>
+<dialog id="conversation-tools" aria-labelledby="workspace-title">
+<div class="drawer-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2 id="workspace-title">A little more control.</h2></div><button id="close-tools" type="button" aria-label="Close chat tools">×</button></div>
+<div class="tool-tabs" role="tablist" aria-label="Chat tools sections"><button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-panel="overview">Overview</button><button type="button" role="tab" id="tab-planner" aria-controls="panel-planner" aria-selected="false" tabindex="-1" data-panel="planner">Planner</button><button type="button" role="tab" id="tab-replies" aria-controls="panel-replies" aria-selected="false" tabindex="-1" data-panel="replies">Replies</button><button type="button" role="tab" id="tab-backup" aria-controls="panel-backup" aria-selected="false" tabindex="-1" data-panel="backup">Backup</button></div>
+<div class="drawer-content">
+<div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+<p class="panel-intro">Find what matters, and make this space yours.</p>
+<label>Search this chat<input id="message-search" type="search" placeholder="Find a message…"></label>
+<label>Conversation label<select id="label"><option value="Friends">Friends</option><option value="Work">Work</option><option value="Ideas">Ideas</option></select></label>
+<label class="toggle"><input id="auto-reply" type="checkbox" checked> Simulated replies</label>
+<section class="tool-section" aria-label="Local activity"><h2>A little activity</h2><div id="activity" class="activity"></div></section>
+</div>
+<div id="panel-planner" role="tabpanel" aria-labelledby="tab-planner" tabindex="0" hidden>
+<section class="tool-section" aria-label="Planner"><h2>For a little later</h2><p class="tool-note">Schedules and reminders work while this demo is open. Anything overdue catches up when you reopen it. Nothing goes to Instagram.</p><div class="planner-fields"><label>Plan type<select id="plan-type"><option value="message">Scheduled demo message</option><option value="reminder">Follow-up reminder</option></select></label><label>When<select id="plan-delay"><option value="10">In 10 seconds · try it</option><option value="300">In 5 minutes</option><option value="3600">In 1 hour</option><option value="86400">Tomorrow</option><option value="custom">Choose a date &amp; time</option></select></label><label id="custom-time-label" hidden>Date &amp; time<input id="plan-time" type="datetime-local"></label><label class="plan-copy">Message or reminder<textarea id="plan-text" rows="2" maxlength="2000" placeholder="A thought for later…"></textarea></label><button id="add-plan" type="button">Add to planner</button></div><div id="plans" aria-label="Planned activity"></div></section>
+</div>
+<div id="panel-replies" role="tabpanel" aria-labelledby="tab-replies" tabindex="0" hidden>
+<section class="tool-section" aria-label="Saved replies"><h2>Your words, on hand</h2><div id="saved-replies"></div><div class="reply-fields"><label>Reply name<input id="reply-title" maxlength="30" placeholder="A friendly hello"></label><label>Reply text<input id="reply-text" maxlength="500" placeholder="Hey! Lovely to hear from you."></label><button id="save-reply" type="button">Save quick reply</button></div></section>
+</div>
+<div id="panel-backup" role="tabpanel" aria-labelledby="tab-backup" tabindex="0" hidden>
+<h2 class="panel-title">Keep a copy.</h2><p class="panel-intro">Your chats, plans and saved replies live in this browser. Export a backup before switching devices or clearing browser data.</p>
+<div class="data-tools"><button id="export" type="button">Export chats</button><label class="file-button">Import chats<input id="import" type="file" accept="application/json,.json"></label><button id="reset" type="button">Reset sample data</button></div>
+<p class="tool-note">Local demo · no Instagram connection. Image attachments and backups stay on your device.</p>
+</div></div>
+</dialog>
+<div class="chat-intro"><span class="intro-mark" aria-hidden="true">✳</span><span>GOOD CONVERSATIONS START HERE</span><p>A little space to keep in touch.</p></div>
+<div id="messages" role="log" aria-label="Messages" aria-live="polite" aria-relevant="additions"></div>
+<p id="typing" role="status"></p>
+<form id="compose">
+<div id="quick-replies" class="quick-replies" aria-label="Quick replies"></div>
+<label class="sr-only" for="message">Your message</label>
+<div class="composer"><label class="attach" title="Attach an image">＋<span class="sr-only">Attach an image</span><input id="attachment" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><textarea id="message" rows="1" maxlength="2000" placeholder="Write a message…"></textarea><button class="send" type="submit" aria-label="Send demo">Send <span aria-hidden="true">↑</span></button></div>
+<div id="attachment-preview" hidden><span id="attachment-name"></span><button id="remove-attachment" type="button">Remove image</button></div>
+</form>
+<div class="compose-footer"><p id="status" role="status">Local demo · messages stay on this device.</p><span class="keyboard-hint">Ctrl / ⌘ + Enter to send</span></div>
+</main>
+</div>
+</body>
+</html>
