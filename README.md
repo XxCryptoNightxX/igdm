@@ -16,6 +16,21 @@ An independent messaging demo with a modern inbox, mobile conversation navigatio
 This demo never signs in to Instagram or sends messages there. Messages stay on this device. Planner items run while the demo is open and overdue items catch up when it is reopened.
 
 The maintained browser demo lives in the modernization branch’s `demo/` folder and is published by the [portfolio build](https://github.com/XxCryptoNightxX/XxCryptoNightxX/tree/main/demos). Use its **All demos** link to return to the collection. The desktop setup guide below belongs to the historical application.
+<!-- modernized-screenshots:start -->
+### Modernized demo screenshots
+
+Captured from the live portfolio demo in December 2026 using sample/demo data. Click an image to open the app.
+
+<a href="https://xxcryptonightxx.github.io/XxCryptoNightxX/igdm/"><img src="docs/modernized-demo-desktop.jpg" width="960" alt="IGdm desktop inbox and fictional sample conversation in dark appearance"></a>
+
+<details>
+<summary>See the mobile layout</summary>
+
+<a href="https://xxcryptonightxx.github.io/XxCryptoNightxX/igdm/"><img src="docs/modernized-demo-mobile.jpg" width="320" alt="IGdm mobile conversation with quick replies and message composer"></a>
+
+</details>
+<!-- modernized-screenshots:end -->
+
 <!-- modernized-demo:end -->
 
 ## Original desktop project
