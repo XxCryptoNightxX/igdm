@@ -1,4 +1,27 @@
 # IG:dm Messenger
+
+<!-- modernized-demo:start -->
+## Try the modernized live demo
+
+[**Open IGdm →**](https://xxcryptonightxx.github.io/XxCryptoNightxX/igdm/) · [All eight demos](https://xxcryptonightxx.github.io/XxCryptoNightxX/) · [Demo source branch](https://github.com/XxCryptoNightxX/igdm/tree/security/modernize-2026-12-13)
+
+An independent messaging demo with a modern inbox, mobile conversation navigation, and light, dark, or system appearance.
+
+- Find conversations with search and the unread filter; move between the inbox and chats on mobile.
+- Send local messages, attach an image, use quick replies, and explore simulated responses.
+- Open Chat tools for conversation search, labels, a message planner, saved replies, and backups.
+
+**Try it:** Open a chat, switch appearance, then use Chat tools → Planner to schedule a sample message.
+
+This demo never signs in to Instagram or sends messages there. Messages stay on this device. Planner items run while the demo is open and overdue items catch up when it is reopened.
+
+The maintained browser demo lives in the modernization branch’s `demo/` folder and is published by the [portfolio build](https://github.com/XxCryptoNightxX/XxCryptoNightxX/tree/main/demos). Use its **All demos** link to return to the collection. The desktop setup guide below belongs to the historical application.
+<!-- modernized-demo:end -->
+
+## Original desktop project
+
+The historical desktop project and its original documentation are retained below. For this fork’s maintained browser demo, use the demo source branch linked above.
+
 Multi-platform Desktop application for INSTAGRAM DMs, built with electron
 ![Build Status!](https://travis-ci.org/ifedapoolarewaju/igdm.svg?branch=master)
 
