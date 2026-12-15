@@ -100,6 +100,9 @@ function startDemo() {
     }
   } catch { storageWarning = true; }
   let activeId = 'alex';
+  let inboxFilter = 'all';
+  let renderedThread = null;
+  let selectedToolTab = 'overview';
   let generation = 0;
   let attachmentRead = 0;
   const drafts = new Map();
@@ -111,6 +114,28 @@ function startDemo() {
   const formatTime = at => new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(at);
   const backup = () => ({ version: 2, conversations, ...extras });
   const announceSave = text => { if (save()) status(text); };
+  function resizeComposer() { const input = byId('message'); input.style.height = 'auto'; input.style.height = Math.min(120, Math.max(44, input.scrollHeight)) + 'px'; }
+  function selectThread(id) {
+    drafts.set(activeId, byId('message').value); activeId = id; active().unread = 0;
+    byId('message').value = drafts.get(id) || ''; byId('message-search').value = '';
+    document.querySelector('.app').classList.remove('inbox-open');
+    save(); render(); renderAttachment(); resizeComposer();
+    if (matchMedia('(max-width:760px)').matches) byId('name').focus({ preventScroll: true });
+  }
+  function activateToolTab(id, focus = false) {
+    selectedToolTab = id;
+    for (const tab of document.querySelectorAll('[role=tab][data-panel]')) {
+      const selected = tab.dataset.panel === id; tab.setAttribute('aria-selected', String(selected)); tab.tabIndex = selected ? 0 : -1;
+      byId('panel-' + tab.dataset.panel).hidden = !selected;
+      if (selected && focus) tab.focus();
+    }
+    document.querySelector('.drawer-content').scrollTop = 0;
+  }
+  function openTools() {
+    activateToolTab(extras.tasks.some(t => t.state === 'due') ? 'planner' : selectedToolTab);
+    byId('conversation-tools').showModal(); byId('tools').setAttribute('aria-expanded', 'true');
+  }
+  function closeTools() { byId('conversation-tools').close(); }
   function save() {
     try {
       const data = backup();
@@ -125,7 +150,10 @@ function startDemo() {
   function renderThreads() {
     const list = byId('threads'); list.replaceChildren();
     const query = byId('search').value.toLowerCase();
-    for (const thread of conversations.filter(t => (names[t.id] + ' ' + t.label).toLowerCase().includes(query))) {
+    byId('unread-count').textContent = conversations.filter(t => t.unread > 0).length;
+    const filtered = conversations.filter(t => (names[t.id] + ' ' + t.label).toLowerCase().includes(query) && (inboxFilter !== 'unread' || t.unread > 0));
+    byId('thread-count').textContent = String(filtered.length).padStart(2, '0');
+    for (const thread of filtered) {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'thread';
       button.setAttribute('aria-pressed', String(thread.id === activeId));
       button.setAttribute('aria-label', names[thread.id] + (thread.unread ? ', ' + thread.unread + ' unread' : ''));
@@ -138,19 +166,25 @@ function startDemo() {
       const label = document.createElement('span'); label.className = 'thread-label'; label.textContent = thread.label;
       info.append(top, preview, label); button.append(avatar(thread.id), info);
       if (thread.unread) { const badge = document.createElement('span'); badge.className = 'unread'; badge.textContent = thread.unread; button.append(badge); }
-      button.addEventListener('click', () => {
-        drafts.set(activeId, byId('message').value); activeId = thread.id; thread.unread = 0;
-        byId('message').value = drafts.get(activeId) || ''; byId('message-search').value = '';
-        save(); render(); renderAttachment();
-      });
+      button.addEventListener('click', () => selectThread(thread.id));
       list.append(button);
     }
-    if (!list.childElementCount) { const empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'No conversations found.'; list.append(empty); }
+    if (!list.childElementCount) { const empty = document.createElement('p'); empty.className = 'empty'; const title = document.createElement('strong'); title.textContent = query ? 'No matches, yet.' : 'You are all caught up.'; const text = document.createElement('span'); text.textContent = query ? 'Try another name or conversation label.' : 'Your unread conversations will appear here.'; empty.append(title, text); list.append(empty); }
   }
   function renderMessages(scroll = true) {
-    const log = byId('messages'); log.replaceChildren();
+    const log = byId('messages'); const oldScroll = log.scrollTop;
+    const followLatest = renderedThread !== activeId || log.scrollHeight - log.scrollTop - log.clientHeight < 90;
+    log.replaceChildren();
     const query = byId('message-search').value.trim().toLowerCase();
+    let lastDay;
     for (const message of active().messages.filter(m => (m.text + ' ' + (m.image?.name || '')).toLowerCase().includes(query))) {
+      const day = message.at === undefined ? 'Earlier messages' : new Date(message.at).toDateString();
+      if (day !== lastDay) {
+        const divider = document.createElement('div'); divider.className = 'date-divider';
+        const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+        divider.textContent = day === new Date().toDateString() ? 'Today' : day === yesterday.toDateString() ? 'Yesterday' : message.at === undefined ? day : new Date(message.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        log.append(divider); lastDay = day;
+      }
       const row = document.createElement('div'); row.className = 'message' + (message.mine ? ' mine' : '');
       const bubble = document.createElement('div'); bubble.className = 'bubble';
       if (message.image) { const image = document.createElement('img'); image.src = message.image.data; image.alt = message.image.name; image.loading = 'lazy'; bubble.append(image); }
@@ -163,7 +197,8 @@ function startDemo() {
       row.append(time); log.append(row);
     }
     if (!log.childElementCount) { const empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = query ? 'No matching messages. Try another word.' : 'A fresh start. Say hello!'; log.append(empty); }
-    if (scroll) log.scrollTop = log.scrollHeight;
+    log.scrollTop = scroll ? (followLatest ? log.scrollHeight : oldScroll) : 0;
+    renderedThread = activeId;
   }
   function render() {
     renderThreads(); byId('name').textContent = names[activeId];
@@ -197,11 +232,31 @@ function startDemo() {
   }
   byId('search').addEventListener('input', renderThreads);
   byId('message-search').addEventListener('input', () => renderMessages(false));
-  byId('tools').addEventListener('click', () => { const panel = byId('conversation-tools'); panel.hidden = !panel.hidden; byId('tools').setAttribute('aria-expanded', String(!panel.hidden)); });
+  byId('tools').addEventListener('click', openTools);
+  byId('close-tools').addEventListener('click', closeTools);
+  byId('conversation-tools').addEventListener('close', () => { byId('tools').setAttribute('aria-expanded', 'false'); byId('tools').focus({ preventScroll: true }); });
+  const tabs = [...document.querySelectorAll('[role=tab][data-panel]')];
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateToolTab(tab.dataset.panel));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (next !== undefined) { event.preventDefault(); activateToolTab(tabs[next].dataset.panel, true); }
+    });
+  });
+  for (const kind of ['all', 'unread']) byId('filter-' + kind).addEventListener('click', () => {
+    inboxFilter = kind; byId('filter-all').setAttribute('aria-pressed', String(kind === 'all')); byId('filter-unread').setAttribute('aria-pressed', String(kind === 'unread')); renderThreads();
+  });
+  byId('back-inbox').addEventListener('click', () => { document.querySelector('.app').classList.add('inbox-open'); byId('filter-all').focus({ preventScroll: true }); });
+  document.querySelector('.skip-link').addEventListener('click', () => document.querySelector('.app').classList.remove('inbox-open'));
   byId('label').addEventListener('change', () => { active().label = byId('label').value; announceSave('Conversation label saved on this device.'); renderThreads(); });
   byId('auto-reply').addEventListener('change', () => { extras.autoReply = byId('auto-reply').checked; if (!extras.autoReply) cancelReplies(); render(); announceSave(extras.autoReply ? 'Simulated replies are on.' : 'Simulated replies are off.'); });
-  byId('message').addEventListener('input', () => drafts.set(activeId, byId('message').value));
-  function useReply(reply) { byId('message').value = reply.text; drafts.set(activeId, reply.text); byId('message').focus(); }
+  byId('message').addEventListener('input', () => { drafts.set(activeId, byId('message').value); resizeComposer(); });
+  byId('message').addEventListener('keydown', event => { if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.isComposing) { event.preventDefault(); byId('compose').requestSubmit(); } });
+  function useReply(reply) { byId('message').value = reply.text; drafts.set(activeId, reply.text); resizeComposer(); byId('message').focus(); }
   function renderQuickReplies() {
     const strip = byId('quick-replies'); const list = byId('saved-replies'); strip.replaceChildren(); list.replaceChildren();
     extras.quickReplies.forEach((reply, index) => {
@@ -235,7 +290,7 @@ function startDemo() {
     // Bound the whole backup before appending an image so export remains importable.
     if (jsonSize(backup()) + jsonSize(message) > MAX_BACKUP - 65536) { status('This demo is full. Export your chats, then reset sample data to make space.'); return; }
     active().messages.push(message); active().messages = active().messages.slice(-200);
-    byId('message').value = ''; drafts.delete(activeId); attachments.delete(activeId); renderAttachment();
+    byId('message').value = ''; drafts.delete(activeId); attachments.delete(activeId); renderAttachment(); resizeComposer();
     byId('message-search').value = ''; simulateReply(activeId, message); render();
     announceSave('Saved on this device. No real message was sent.'); byId('message').focus();
   });
@@ -295,7 +350,8 @@ function startDemo() {
   function renderPlanner() {
     const list = byId('plans'); list.replaceChildren();
     const due = extras.tasks.filter(t => t.state === 'due').length;
-    byId('tools').textContent = due ? 'Chat tools · ' + due + ' reminder' + (due === 1 ? '' : 's') : 'Chat tools';
+    byId('tools').textContent = due ? 'Tools · ' + due : 'Chat tools';
+    byId('tools').setAttribute('aria-label', due ? 'Chat tools, ' + due + ' reminder' + (due === 1 ? '' : 's') : 'Chat tools');
     byId('tools').classList.toggle('has-reminders', due > 0);
     const order = { due: 0, pending: 1, done: 2 };
     for (const plan of [...extras.tasks].sort((a, b) => order[a.state] - order[b.state] || a.at - b.at)) {
@@ -307,7 +363,7 @@ function startDemo() {
       info.append(title, text, date);
       const actions = document.createElement('div'); actions.className = 'plan-actions';
       if (plan.state === 'due') {
-        const open = document.createElement('button'); open.type = 'button'; open.textContent = 'Open chat'; open.addEventListener('click', () => { drafts.set(activeId, byId('message').value); activeId = plan.threadId; active().unread = 0; byId('message').value = drafts.get(activeId) || ''; byId('message-search').value = ''; byId('conversation-tools').hidden = true; byId('tools').setAttribute('aria-expanded', 'false'); save(); render(); renderAttachment(); });
+        const open = document.createElement('button'); open.type = 'button'; open.textContent = 'Open chat'; open.addEventListener('click', () => { closeTools(); selectThread(plan.threadId); });
         const done = document.createElement('button'); done.type = 'button'; done.textContent = 'Done'; done.addEventListener('click', () => { plan.state = 'done'; renderPlanner(); announceSave('Follow-up marked complete.'); }); actions.append(open, done);
       }
       const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = plan.state === 'pending' ? 'Cancel' : 'Remove'; remove.setAttribute('aria-label', remove.textContent + ' plan: ' + plan.text);
@@ -359,6 +415,20 @@ function startDemo() {
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickPlanner(); if (active().unread) { active().unread = 0; save(); renderThreads(); } } });
   window.addEventListener('storage', event => { if (event.key === storageKey) tickPlanner(); });
+  let appearance = 'system';
+  try { const preference = localStorage.getItem('igdm-appearance'); if (['light', 'dark', 'system'].includes(preference)) appearance = preference; } catch { /* Appearance still works when storage is unavailable. */ }
+  function applyAppearance() {
+    if (appearance === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = appearance;
+    const next = { system: 'light', light: 'dark', dark: 'system' }[appearance];
+    document.querySelectorAll('.theme-switch').forEach(button => { button.textContent = { system: '◐', light: '☀', dark: '◒' }[appearance]; button.setAttribute('aria-label', 'Appearance: ' + appearance + '. Switch to ' + next + '.'); button.title = 'Appearance: ' + appearance; });
+    document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  }
+  document.querySelectorAll('.theme-switch').forEach(button => button.addEventListener('click', () => { appearance = { system: 'light', light: 'dark', dark: 'system' }[appearance]; try { localStorage.setItem('igdm-appearance', appearance); } catch { /* Keep the selected appearance for this session. */ } applyAppearance(); }));
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change', applyAppearance);
+  function fitViewport() { if (window.visualViewport && Math.abs(visualViewport.scale - 1) < .01) document.documentElement.style.setProperty('--viewport-height', Math.round(visualViewport.height) + 'px'); }
+  window.visualViewport?.addEventListener('resize', fitViewport);
+  window.addEventListener('resize', resizeComposer);
+  applyAppearance(); fitViewport();
   byId('auto-reply').checked = extras.autoReply;
   renderQuickReplies(); render(); tickPlanner();
   setInterval(tickPlanner, 1000);

@@ -1,6 +1,8 @@
 # IG:dm Messenger
 ## Local demo
 
+The December 2026 interface refresh adds a searchable inbox with an unread filter, full-screen conversation navigation on phones, light/dark/system appearance, readable date groups, an expanding composer and Ctrl/Command+Enter sending. Chat tools now opens a keyboard-accessible drawer with Overview, Planner, Replies and Backup tabs. Escape closes the drawer and returns focus to its trigger. Text inputs remain at least 16px on phones; the layout follows the visual viewport when a virtual keyboard resizes it and preserves manual zoom. Existing chat backups and locally saved messages remain compatible.
+
 Run `node demo/server.cjs` or `npm start`, then open the printed local URL. This browser demo needs no package installation, Instagram account, API key or network service. Search the sample conversations and send messages locally; they persist in this browser and are never sent to Instagram. Reset sample data from the sidebar.
 
 The refreshed demo includes timestamps, unread counts, simulated incoming replies, quick replies, image attachments, per-conversation drafts, message search, and conversation labels. Open **Chat tools** to search messages, change a label, turn simulated replies on or off, export/import a JSON backup, or reset sample data. All data stays on this device. Export before clearing browser data or switching devices; there is no account or cloud sync.
