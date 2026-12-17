@@ -111,7 +111,8 @@ function startDemo() {
   const byId = id => document.getElementById(id);
   const active = () => conversations.find(t => t.id === activeId);
   const status = text => { byId('status').textContent = text; };
-  const formatTime = at => new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(at);
+  const clockFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+  const formatTime = at => clockFormat.format(at);
   const backup = () => ({ version: 2, conversations, ...extras });
   const announceSave = text => { if (save()) status(text); };
   function resizeComposer() { const input = byId('message'); input.style.height = 'auto'; input.style.height = Math.min(120, Math.max(44, input.scrollHeight)) + 'px'; }
@@ -138,9 +139,8 @@ function startDemo() {
   function closeTools() { byId('conversation-tools').close(); }
   function save() {
     try {
-      const data = backup();
-      if (jsonSize(data) > MAX_BACKUP) throw new Error('Storage limit');
-      const serialized = JSON.stringify(data);
+      const serialized = JSON.stringify(backup());
+      if (new TextEncoder().encode(serialized).length > MAX_BACKUP) throw new Error('Storage limit');
       localStorage.setItem(storageKey, serialized); lastStored = serialized;
       unsaved = false;
       return true;
